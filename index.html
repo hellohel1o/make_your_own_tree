@@ -895,6 +895,11 @@ $('downloadCard').onclick=()=>{
  const a=document.createElement('a');a.href=url;a.download='Evergreen-Christmas-Card.html';document.body.append(a);a.click();a.remove();
  setTimeout(()=>URL.revokeObjectURL(url),30000);$('shareDialog').close();toast('카드 파일을 저장했어요.');
 };
+$("makeOwnCard").onclick=e=>{
+ e.preventDefault();
+ try{localStorage.setItem('evergreen-draft',JSON.stringify(fresh()))}catch(error){}
+ const next=new URL(location.href);next.search='';next.hash='';location.assign(next.href);
+};
 document.body.classList.toggle('shared-view',sharedView);
 renderTabs();renderPanel();hint();
 </script>
