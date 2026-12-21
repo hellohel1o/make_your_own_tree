@@ -15,7 +15,7 @@
 @media(max-width:540px){.hero{padding:25px 25px 24px}.hero-main{grid-template-columns:1fr;gap:0;padding:16px 0}.hero-copy{padding:0}.hero h1{font-size:clamp(41px,11vw,60px);margin:10px 0}.hero-copy p{margin:8px 0;font-size:14px}.enter{margin-top:8px;padding:10px 14px}.hero-tree{height:37vh;grid-row:1}.hero-footer .micro{display:none}.studio{padding:20px 12px}.studio-head{flex-wrap:wrap}.reverse{border-width:6px}.preview-foot{font-size:11px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
 .hero{padding:34px 20px 36px}.hero-main{padding:0}.hero h1{margin:0;font-size:clamp(36px,5.6vw,76px)}
-.preview-title-actions{display:flex;align-items:center;gap:10px;min-width:0}#makeOwnCard{display:none;text-decoration:none;white-space:nowrap;padding:6px 10px;font-size:12px}body.shared-view .workspace{grid-template-columns:minmax(0,900px);justify-content:center}body.shared-view .tools{display:none!important}body.shared-view .preview-foot{justify-content:center;text-align:center}body.shared-view .preview-foot button{display:none!important}body.shared-view #makeOwnCard{display:inline-flex;align-items:center;justify-content:center}body.shared-view .reverse input,body.shared-view .reverse textarea{pointer-events:none}
+.preview-title-actions{display:flex;align-items:center;gap:10px;min-width:0}#makeOwnCard{display:none;text-decoration:none;white-space:nowrap;padding:6px 10px;font-size:12px}.shared-export{display:none;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:12px}.shared-export .btn{flex:1;min-width:145px}body.shared-view .workspace{grid-template-columns:minmax(0,900px);justify-content:center}body.shared-view .tools{display:none!important}body.shared-view .preview-foot{justify-content:center;text-align:center}body.shared-view .preview-foot button{display:none!important}body.shared-view #makeOwnCard{display:inline-flex;align-items:center;justify-content:center}body.shared-view .shared-export{display:flex}body.shared-view .reverse input,body.shared-view .reverse textarea{pointer-events:none}
 @media(max-width:540px){.hero{padding:30px 20px 32px}.hero h1{font-size:clamp(34px,9vw,48px)}}
 .hero{width:100%;aspect-ratio:auto;margin:0 auto;padding:26px 24px 30px;display:grid;place-items:center}
 .hero-main{width:100%;max-width:1000px}.hero h1{font-family:Gabriola,"Palatino Linotype",Baskerville,Georgia,serif;font-size:clamp(46px,8vw,94px);font-weight:normal;letter-spacing:0;line-height:.95}
@@ -64,6 +64,7 @@ input.spectrum::-moz-range-thumb{width:17px;height:17px;border:3px solid #fff;bo
 <div class="letter-line"><input id="sender" maxlength="60" placeholder="보내는 사람" aria-label="보내는 사람"></div>
 </div></div></div>
  <div class="preview-foot"><span id="previewHint">장식을 고른 뒤 트리를 눌러 배치하세요.</span><div class="preview-actions"><button class="btn" id="undo" title="되돌리기" aria-label="되돌리기" style="padding:6px 9px;font-size:13px" disabled>↶</button><button class="btn" id="deleteSelected" disabled>삭제</button><button class="btn" id="reset">초기화</button></div></div>
+<div class="shared-export"><button class="btn" id="saveFrontImage">앞면 이미지 저장</button><button class="btn" id="saveBackImage">뒷면 이미지 저장</button></div>
 </section>
 <aside class="tools"><div class="tools-head"><div class="micro">Decoration desk</div><h3>카드 꾸미기</h3></div>
 <nav class="tabs" id="tabs" aria-label="꾸미기 도구"></nav><div class="panel" id="panel"></div>
@@ -128,8 +129,12 @@ function valid(s){
  baubleScale:clamp(Number(s.baubleScale)||100,50,150),ornamentScales:[0,1,2].map(i=>clamp(Number(s.ornamentScales?.[i]??(i===0?s.baubleScale:100))||100,50,150)),sizeVersion:3,items:s.items.slice(0,100).filter(o=>o&&(names[o.type]||o.type==='ribbon')&&Number.isFinite(o.x)&&Number.isFinite(o.y)&&Number.isFinite(o.size)).map(o=>({type:o.type,x:clamp(o.x,.02,.98),y:clamp(o.y,.04,.96),size:clamp(updatedSize(o,s.sizeVersion),25,160),...(o.type==='ribbon'?{color:color(o.color)?o.color:'#a72736'}:o.type==='bow-ornament'?{color:color(o.color)?o.color:base.bowColor}:o.type==='custom-bauble'?{color:o.color==='#d9789c'?base.customBaubleColor:color(o.color)?o.color:base.customBaubleColor}:{})})),
  recipient:String(s.recipient||'').slice(0,60),message:String(s.message||'').slice(0,1600),sender:String(s.sender||'').slice(0,60)};
 }
-function encode(s){const bytes=new TextEncoder().encode(JSON.stringify(s));let str='';for(const b of bytes)str+=String.fromCharCode(b);return btoa(str).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
-function decode(str){const raw=atob(str.replace(/-/g,'+').replace(/_/g,'/'));return JSON.parse(new TextDecoder().decode(Uint8Array.from(raw,c=>c.charCodeAt(0))))}
+function encodeRaw(s){const bytes=new TextEncoder().encode(JSON.stringify(s));let binary='';for(let i=0;i<bytes.length;i+=32768)binary+=String.fromCharCode(...bytes.subarray(i,i+32768));return btoa(binary).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function urlBytes(text){let raw=text.replace(/-/g,'+').replace(/_/g,'/');while(raw.length%4)raw+='=';const binary=atob(raw);return Uint8Array.from(binary,c=>c.charCodeAt(0))}
+function lzCompress(input){const out=[],index=new Map();let pos=0;const remember=p=>{if(p+2>=input.length)return;const key=(input[p]<<16)|(input[p+1]<<8)|input[p+2];let positions=index.get(key);if(!positions){positions=[];index.set(key,positions)}positions.push(p)};while(pos<input.length){const flagAt=out.length;out.push(0);let flags=0;for(let bit=0;bit<8&&pos<input.length;bit++){let bestLength=0,bestDistance=0;if(pos+2<input.length){const key=(input[pos]<<16)|(input[pos+1]<<8)|input[pos+2],positions=index.get(key);if(positions){for(let j=positions.length-1,checked=0;j>=0&&checked<64;j--,checked++){const candidate=positions[j],distance=pos-candidate;if(distance>4095)break;if(distance<1)continue;let length=3;while(length<18&&pos+length<input.length&&input[candidate+length]===input[pos+length])length++;if(length>bestLength){bestLength=length;bestDistance=distance;if(length===18)break}}}}if(bestLength>=3){flags|=1<<bit;out.push((bestDistance>>4)&255,((bestDistance&15)<<4)|(bestLength-3));for(let j=0;j<bestLength;j++)remember(pos+j);pos+=bestLength}else{out.push(input[pos]);remember(pos);pos++}}out[flagAt]=flags}return Uint8Array.from(out)}
+function lzDecompress(input){const out=[];let pos=0;while(pos<input.length){const flags=input[pos++];for(let bit=0;bit<8&&pos<input.length;bit++){if(flags&(1<<bit)){if(pos+1>=input.length)throw new Error('Invalid compressed card');const a=input[pos++],b=input[pos++],distance=(a<<4)|(b>>4),length=(b&15)+3;if(!distance||distance>out.length)throw new Error('Invalid compressed card');for(let j=0;j<length;j++)out.push(out[out.length-distance])}else out.push(input[pos++])}}return Uint8Array.from(out)}
+function encode(s){const raw=encodeRaw(s),compact='~1'+(()=>{const bytes=lzCompress(new TextEncoder().encode(JSON.stringify(s)));let binary='';for(let i=0;i<bytes.length;i+=32768)binary+=String.fromCharCode(...bytes.subarray(i,i+32768));return btoa(binary).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')})();return compact.length<raw.length?compact:raw}
+function decode(str){if(str.startsWith('~1'))return JSON.parse(new TextDecoder().decode(lzDecompress(urlBytes(str.slice(2)))));const raw=atob(str.replace(/-/g,'+').replace(/_/g,'/'));return JSON.parse(new TextDecoder().decode(Uint8Array.from(raw,c=>c.charCodeAt(0))))}
 let studioDefault=fresh(),sharedView=false;
 try{
  const seed=JSON.parse($('cardSeed').textContent);
@@ -148,7 +153,7 @@ try{
  }
 }catch(e){}
 let undoStack=[],lastSaved=JSON.stringify(state),undoTimer=null;
-function save(){const current=JSON.stringify(state);if(current!==lastSaved){if(!undoTimer){undoStack.push(lastSaved);if(undoStack.length>60)undoStack.shift()}lastSaved=current;clearTimeout(undoTimer);undoTimer=setTimeout(()=>undoTimer=null,350)}try{localStorage.setItem('evergreen-draft',current)}catch(e){};if($('undo'))$('undo').disabled=!undoStack.length}
+function save(){if(sharedView)return;const current=JSON.stringify(state);if(current!==lastSaved){if(!undoTimer){undoStack.push(lastSaved);if(undoStack.length>60)undoStack.shift()}lastSaved=current;clearTimeout(undoTimer);undoTimer=setTimeout(()=>undoTimer=null,350)}try{localStorage.setItem('evergreen-draft',current)}catch(e){};if($('undo'))$('undo').disabled=!undoStack.length}
 function undo(){if(!undoStack.length)return;clearTimeout(undoTimer);undoTimer=null;state=valid(JSON.parse(undoStack.pop()));lastSaved=JSON.stringify(state);choice=null;selected=-1;drag=null;for(const id of ['recipient','message','sender'])$(id).value=state[id];$('mirror').textContent='';redraw();renderTabs();renderPanel();hint();toast('마지막 변경을 되돌렸어요.')}
 function toast(msg){$('toast').textContent=msg;$('toast').classList.remove('hidden');clearTimeout(toast.timer);toast.timer=setTimeout(()=>$('toast').classList.add('hidden'),2400)}
 function imageBox(type){return assets[type]?.box}
@@ -900,6 +905,36 @@ $("makeOwnCard").onclick=e=>{
  try{localStorage.setItem('evergreen-draft',JSON.stringify(fresh()))}catch(error){}
  const next=new URL(location.href);next.search='';next.hash='';location.assign(next.href);
 };
+function downloadPng(canvas,fileName){
+ canvas.toBlob(blob=>{
+  if(!blob){toast('이미지를 저장하지 못했어요.');return}
+  const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=fileName;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+ },'image/png');
+}
+function backCardImage(){
+ const flipper=$('flipper'),wasBack=flipper.classList.contains('back'),oldTransition=flipper.style.transition;
+ flipper.style.transition='none';if(!wasBack)flipper.classList.add('back');void flipper.offsetHeight;
+ const face=$('reverseFace'),bounds=face.getBoundingClientRect(),sx=W/bounds.width,sy=H/bounds.height;
+ const output=document.createElement('canvas');output.width=W;output.height=H;const c=output.getContext('2d');
+ c.fillStyle=getComputedStyle(face).backgroundColor;c.fillRect(0,0,W,H);c.drawImage($('reverseFrame'),0,0,W,H);
+ const box=el=>{const r=el.getBoundingClientRect();return{x:(r.left-bounds.left)*sx,y:(r.top-bounds.top)*sy,w:r.width*sx,h:r.height*sy}};
+ const drawInput=el=>{
+  const r=box(el),style=getComputedStyle(el),placeholder=getComputedStyle(el,'::placeholder'),size=(parseFloat(style.fontSize)||16)*sy;
+  c.save();c.beginPath();c.rect(r.x,r.y,r.w,r.h);c.clip();c.font=`${style.fontStyle} ${style.fontWeight} ${size}px ${style.fontFamily}`;c.textBaseline='middle';c.fillStyle=el.value?style.color:(placeholder.color||'#777');c.globalAlpha=el.value?1:(parseFloat(placeholder.opacity)||.62);c.fillText(el.value||el.placeholder,r.x+(parseFloat(style.paddingLeft)||0)*sx,r.y+r.h/2,Math.max(1,r.w));c.restore();
+ };
+ drawInput($('recipient'));
+ const area=$('message'),r=box(area),style=getComputedStyle(area),baseSize=parseFloat(style.fontSize)||16,size=baseSize*sy,lineHeight=(parseFloat(style.lineHeight)||baseSize*1.65)*sy,padLeft=(parseFloat(style.paddingLeft)||0)*sx,padTop=(parseFloat(style.paddingTop)||0)*sy,left=r.x+padLeft,top=r.y+padTop,right=r.x+r.w-(parseFloat(style.paddingRight)||0)*sx,bottom=r.y+r.h-(parseFloat(style.paddingBottom)||0)*sy;
+ c.save();c.beginPath();c.rect(r.x,r.y,r.w,r.h);c.clip();c.strokeStyle='rgba(173,150,116,.27)';c.lineWidth=Math.max(.55,sy*.8);
+ for(let y=top+lineHeight-sy;y<bottom;y+=lineHeight){c.beginPath();c.moveTo(left,y);c.lineTo(right,y);c.stroke()}
+ c.font=`${style.fontStyle} ${style.fontWeight} ${size}px ${style.fontFamily}`;c.textBaseline='alphabetic';const hasMessage=!!area.value;c.fillStyle=hasMessage?style.color:(getComputedStyle(area,'::placeholder').color||'#777');c.globalAlpha=hasMessage?1:(parseFloat(getComputedStyle(area,'::placeholder').opacity)||.62);
+ const lines=[];for(const paragraph of (area.value||area.placeholder).split(/\r?\n/)){if(!paragraph){lines.push('');continue}let line='';for(const ch of Array.from(paragraph)){const next=line+ch;if(line&&c.measureText(next).width>right-left){lines.push(line);line=ch}else line=next}lines.push(line)}
+ lines.forEach((line,i)=>{const y=top+size+i*lineHeight;if(y<=bottom)c.fillText(line,left,y,right-left)});c.restore();
+ drawInput($('sender'));
+ if(!wasBack)flipper.classList.remove('back');flipper.style.transition=oldTransition;
+ return output;
+}
+$('saveFrontImage').onclick=()=>downloadPng(card,'Evergreen-Christmas-Card-Front.png');
+$('saveBackImage').onclick=()=>downloadPng(backCardImage(),'Evergreen-Christmas-Card-Back.png');
 document.body.classList.toggle('shared-view',sharedView);
 renderTabs();renderPanel();hint();
 </script>
