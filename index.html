@@ -57,11 +57,11 @@ input.spectrum::-moz-range-thumb{width:17px;height:17px;border:3px solid #fff;bo
 <div class="face front" id="frontFace"><canvas id="card" width="800" height="1000" aria-label="트리 꾸미기 화면"></canvas></div>
 <div class="face reverse" id="reverseFace" inert>
 <canvas id="reverseFrame" width="800" height="1000" aria-hidden="true"></canvas>
-<div class="letter-line"><input id="recipient" maxlength="60" placeholder="받는 사람에게," aria-label="받는 사람"></div>
-<div class="writing" id="writing"><textarea id="message" maxlength="1600" placeholder="여기에 크리스마스 편지를 써 주세요…" aria-label="편지 내용"></textarea><div class="mirror" id="mirror" aria-hidden="true"></div>
+<div class="letter-line"><input id="recipient" maxlength="20" placeholder="받는 사람에게," aria-label="받는 사람"></div>
+<div class="writing" id="writing"><textarea id="message" maxlength="600" placeholder="여기에 크리스마스 편지를 써 주세요…" aria-label="편지 내용"></textarea><div class="mirror" id="mirror" aria-hidden="true"></div>
 <svg class="quill" id="quill" viewBox="0 0 45 75" aria-hidden="true"><path d="M9 56C5 43 7 29 16 17C24 7 34 3 42 2C43 15 39 27 32 38C25 48 17 54 9 56Z" fill="#d8c49a" stroke="#70572f" stroke-width="1.1" stroke-linejoin="round"/><path d="M10 53Q5 47 5 42M13 47Q6 41 7 35M16 41Q9 34 11 28M20 35Q13 27 16 21M24 29Q18 21 22 15M28 24Q23 16 28 10M32 18Q28 12 34 7M12 50Q17 51 21 47M15 44Q22 46 26 41M19 38Q26 40 30 34M23 32Q31 33 35 26M27 26Q35 26 38 19M31 20Q38 19 40 13M35 14Q40 12 41 7" fill="none" stroke="#a48652" stroke-width=".9" stroke-linecap="round"/><path d="M6 70C15 50 27 27 40 5" fill="none" stroke="#6e5128" stroke-width="1.8" stroke-linecap="round"/><path d="M12 56C20 39 30 21 39 6" fill="none" stroke="#f2e2b7" stroke-width=".8" stroke-linecap="round"/><path d="M3 69L12 57L11 65L7 74Z" fill="#d9a93d" stroke="#6f4919" stroke-width="1.1" stroke-linejoin="round"/><path d="M7 74L9 65" fill="none" stroke="#fff0b5" stroke-width=".8" stroke-linecap="round"/><circle cx="9" cy="64" r="1" fill="#77552b"/></svg>
 </div>
-<div class="letter-line"><input id="sender" maxlength="60" placeholder="보내는 사람" aria-label="보내는 사람"></div>
+<div class="letter-line"><input id="sender" maxlength="20" placeholder="보내는 사람" aria-label="보내는 사람"></div>
 </div></div></div>
  <div class="preview-foot"><span id="previewHint">장식을 고른 뒤 트리를 눌러 배치하세요.</span><div class="preview-actions"><button class="btn" id="undo" title="되돌리기" aria-label="되돌리기" style="padding:6px 9px;font-size:13px" disabled>↶</button><button class="btn" id="deleteSelected" disabled>삭제</button><button class="btn" id="reset">초기화</button></div></div>
 </section>
