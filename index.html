@@ -6,7 +6,7 @@
 <title>크리스마스 트리 카드 만들기</title>
 <style>
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f4efe4;color:#263b30;font-family:Arial,"Malgun Gothic",sans-serif}button,input,textarea{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid #bd8d47;outline-offset:3px}button:disabled{cursor:not-allowed;opacity:.55}a{color:inherit}.hero{min-height:100svh;background:radial-gradient(ellipse at 74% 45%,#244535 0%,#122e23 39%,#0b2119 76%);color:#f5e8ca;position:relative;overflow:hidden;display:flex;flex-direction:column;padding:24px clamp(24px,5vw,90px) 28px}.hero:before,.hero:after{content:"";position:absolute;inset:13px;border:1px solid #c4a2696b;pointer-events:none}.hero:after{inset:18px;border-color:#c4a26932}.hero-header,.hero-footer{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between}.brand{font:24px Georgia,serif;letter-spacing:.3px}.brand b{font-weight:normal;color:#d6b576}.micro{font:10px Georgia,serif;letter-spacing:2.5px;color:#d4b77f;text-transform:uppercase}.hero-main{position:relative;z-index:1;flex:1;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:2vw;max-width:1450px;width:100%;margin:auto;padding:28px 0}.hero-copy{padding-left:clamp(0px,3vw,50px)}.hero h1{font:normal clamp(48px,6.7vw,112px)/.99 Georgia,"Times New Roman",serif;letter-spacing:-.055em;margin:22px 0 24px;max-width:760px}.hero h1 em{color:#dfbd7e;font-weight:normal}.hero-copy p{color:#d7dbc8;font-size:clamp(14px,1.3vw,20px);line-height:1.8;max-width:440px}.enter{display:inline-flex;align-items:center;gap:22px;margin-top:22px;text-decoration:none;border:1px solid #d3b377;background:#dfc28b;color:#173025;padding:15px 23px;border-radius:3px;font-weight:bold;font-size:14px}.enter:hover{background:#f1d6a5}.hero-tree{height:min(74vh,790px);position:relative;display:grid;place-items:center}.hero-tree:before{content:"";position:absolute;aspect-ratio:1;border:1px solid #c8a56b55;border-radius:50%;width:84%;box-shadow:0 0 0 16px #c8a56b0b,0 0 0 17px #c8a56b27,0 0 90px #d6b56b1a}.hero-tree canvas{height:100%;width:100%;position:relative;max-width:650px}.hero-footer{padding-top:10px}.scrollmark{font:italic 14px Georgia;color:#d7bb87}.dust{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(1.4px 1.4px at 14% 17%,#e5c486 90%,transparent),radial-gradient(1px 1px at 38% 72%,#e5c486 90%,transparent),radial-gradient(1.5px 1.5px at 72% 34%,#e5c486 90%,transparent),radial-gradient(1px 1px at 88% 80%,#e5c486 90%,transparent);background-size:190px 210px,240px 250px,310px 290px,170px 180px;opacity:.55}
-.studio{max-width:1520px;margin:auto;padding:clamp(24px,4vw,65px)}.studio-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:25px}.studio-head h2{font:normal clamp(30px,3.3vw,52px)/1.1 Georgia,"Malgun Gothic",serif;margin:7px 0}.studio-head p,.muted{color:#697268;line-height:1.55;font-size:14px;margin:5px 0}.studio .micro{color:#886736}.btn{border:1px solid #b8a98b;background:#fbf7ec;color:#304333;border-radius:6px;padding:10px 14px;font-size:14px}.btn:hover{background:#e9dfc9}.primary{background:#8e3038;color:#fff3d7;border-color:#8e3038}.primary:hover{background:#76252e}.workspace{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(290px,.72fr);gap:22px;align-items:start}.preview,.tools{border:1px solid #d5c7aa;border-radius:12px;background:#fbf7ed;overflow:hidden;box-shadow:0 5px 20px #473c2510}.preview{padding:15px}.bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}.switch{display:flex;border:1px solid #d6c8a9;border-radius:7px;padding:3px;background:#eee6d5}.switch button{border:0;border-radius:4px;background:transparent;color:#566052;padding:7px 12px;font-size:13px}.switch button.active{background:#fffaf0;color:#244331;font-weight:bold;box-shadow:inset 0 -3px 0 #8e3038,0 1px 3px #0002}.flipbox{perspective:1600px;aspect-ratio:4/5}.flipper{width:100%;height:100%;position:relative;transform-style:preserve-3d;transition:transform .7s}.flipper.back{transform:rotateY(180deg)}.face{position:absolute;inset:0;backface-visibility:hidden;overflow:hidden;border-radius:4px}.front{background:#203d31}.front canvas{width:100%;height:100%;display:block;touch-action:none}.reverse{transform:rotateY(180deg);background:#f4e7c9;border:10px solid #b3965f;color:#493923;padding:7%;display:flex;flex-direction:column;gap:10px}.letterhead{text-align:center;font:12px Georgia,serif;letter-spacing:3px;color:#82653a;padding-bottom:10px;border-bottom:1px solid #b39b6b}.reverse input,.reverse textarea{border:0;background:transparent;color:#493923;font:clamp(16px,2vw,25px)/1.65 "Segoe Print","Brush Script MT","Malgun Gothic",Georgia,serif;outline:none;resize:none;width:100%;padding:0}.writing{position:relative;flex:1;min-height:0}.reverse textarea,.mirror{height:100%;line-height:1.65;white-space:pre-wrap;overflow-wrap:break-word;background:repeating-linear-gradient(transparent 0 calc(1.65em - 1px),#ad967445 calc(1.65em - 1px) 1.65em)}.mirror{position:absolute;inset:0;visibility:hidden;pointer-events:none;overflow:hidden;font:clamp(16px,2vw,25px)/1.65 "Segoe Print","Brush Script MT","Malgun Gothic",Georgia,serif}.quill{position:absolute;width:42px;height:68px;pointer-events:none;transform:translate(0,-92%) rotate(10deg);filter:drop-shadow(2px 3px 2px #55452c55);opacity:0;transition:opacity .25s;z-index:2}.writing.writing-now .quill{opacity:1;animation:quillwrite .28s ease-in-out infinite alternate}@keyframes quillwrite{to{transform:translate(3px,-94%) rotate(15deg)}}.preview-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:12px;color:#647065;font-size:12px}.tools-head{padding:19px 18px 14px}.tools-head h3{font:normal 25px Georgia,"Malgun Gothic",serif;margin:5px 0}.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid #d9ccb3;background:#eee7d8}.tabs button{border:0;border-bottom:3px solid transparent;background:none;padding:14px 1px 12px;color:#5c665b;font-size:12px}.tabs button.active,.tabs button[aria-selected="true"]{border-bottom:5px solid #8e3038!important;color:#6e2630!important;font-weight:700!important;background:#fff8e8!important;box-shadow:inset 0 1px 0 #fffdf7!important}.panel{padding:18px;min-height:250px}.panel h4{font:normal 21px Georgia,"Malgun Gothic",serif;margin:0 0 6px}.panel p{font-size:13px;line-height:1.55;color:#687065;margin:4px 0 13px}.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.tile{border:1px solid #d6c7aa;background:#f2ead9;border-radius:7px;padding:7px 3px;color:#354435;font-size:11px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:65px}.tile:hover,.tile.active{border-color:#966738;background:#e9d9b8}.tile img{height:58px;width:58px;object-fit:contain}.linecard{border:1px solid #d6c8ab;border-radius:8px;padding:12px;margin:10px 0;background:#f4ecdb}.row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0;font-size:13px}.row input[type=checkbox]{accent-color:#28503a;width:18px;height:18px}.row input[type=color]{width:38px;height:28px;border:1px solid #b9a98b;background:transparent;padding:1px;border-radius:4px}.rainbow{background:linear-gradient(90deg,#bc4541,#e3ba55,#46845c,#5198ad,#6659a4,#bc4541);height:12px;border-radius:10px;margin:10px 0}.full{width:100%}.actions{padding:14px 18px 18px;border-top:1px solid #d9ccb3;display:flex;gap:8px;flex-wrap:wrap}.actions .btn{flex:1}.swatches{display:flex;gap:8px;flex-wrap:wrap}.swatch{width:34px;height:34px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #b9ab90}.swatch.active{box-shadow:0 0 0 2px #34503b}.frame-sample{width:48px;height:38px;background:#f2e5c9;border:5px double #aa8244}.footer{text-align:center;padding:28px;color:#786b54;font:italic 14px Georgia,serif}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#204332;color:#fff1d3;border-radius:8px;padding:12px 18px;z-index:20;box-shadow:0 3px 14px #0003}.hidden{display:none!important}dialog{border:1px solid #b49c70;border-radius:12px;background:#fbf5e7;color:#283c30;padding:24px;max-width:min(440px,92vw)}dialog::backdrop{background:#0a201aa0}dialog h3{font:normal 25px Georgia,"Malgun Gothic",serif;margin:0 0 10px}dialog p{font-size:14px;line-height:1.6}.dialog-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.studio{max-width:1520px;margin:auto;padding:clamp(24px,4vw,65px)}.studio-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:25px}.studio-head h2{font:normal clamp(30px,3.3vw,52px)/1.1 Georgia,"Malgun Gothic",serif;margin:7px 0}.studio-head p,.muted{color:#697268;line-height:1.55;font-size:14px;margin:5px 0}.studio .micro{color:#886736}.btn{border:1px solid #b8a98b;background:#fbf7ec;color:#304333;border-radius:6px;padding:10px 14px;font-size:14px}.btn:hover{background:#e9dfc9}.primary{background:#8e3038;color:#fff3d7;border-color:#8e3038}.primary:hover{background:#76252e}.workspace{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(290px,.72fr);gap:22px;align-items:start}.preview,.tools{border:1px solid #d5c7aa;border-radius:12px;background:#fbf7ed;overflow:hidden;box-shadow:0 5px 20px #473c2510}.preview{padding:15px}.bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}.switch{display:flex;border:1px solid #d6c8a9;border-radius:7px;padding:3px;background:#eee6d5}.switch button{border:0;border-radius:4px;background:transparent;color:#566052;padding:7px 12px;font-size:13px}.switch button.active{background:#fffaf0;color:#244331;font-weight:bold;box-shadow:inset 0 -3px 0 #8e3038,0 1px 3px #0002}.flipbox{perspective:1600px;aspect-ratio:4/5}.flipper{width:100%;height:100%;position:relative;transform-style:preserve-3d;transition:transform .7s}.flipper.back{transform:rotateY(180deg)}.face{position:absolute;inset:0;backface-visibility:hidden;overflow:hidden;border-radius:4px}.front{background:#203d31}.front canvas{width:100%;height:100%;display:block;touch-action:none}.reverse{transform:rotateY(180deg);background:#f4e7c9;border:10px solid #b3965f;color:#493923;padding:7%;display:flex;flex-direction:column;gap:10px}.letterhead{text-align:center;font:12px Georgia,serif;letter-spacing:3px;color:#82653a;padding-bottom:10px;border-bottom:1px solid #b39b6b}.reverse input,.reverse textarea{border:0;background:transparent;color:#493923;font:clamp(16px,2vw,25px)/1.65 "Segoe Print","Brush Script MT","Malgun Gothic",Georgia,serif;outline:none;resize:none;width:100%;padding:0}.writing{position:relative;flex:1;min-height:0}.reverse textarea,.mirror{height:100%;line-height:1.65;white-space:pre-wrap;overflow-wrap:break-word;background:repeating-linear-gradient(transparent 0 calc(1.65em - 1px),#ad967445 calc(1.65em - 1px) 1.65em)}.mirror{position:absolute;inset:0;visibility:hidden;pointer-events:none;overflow:hidden;font:clamp(16px,2vw,25px)/1.65 "Segoe Print","Brush Script MT","Malgun Gothic",Georgia,serif}.quill{position:absolute;width:42px;height:68px;pointer-events:none;transform:translate(0,-92%) rotate(10deg);filter:drop-shadow(2px 3px 2px #55452c55);opacity:0;transition:opacity .25s;z-index:2}.writing.writing-now .quill{opacity:1;animation:quillwrite .28s ease-in-out infinite alternate}@keyframes quillwrite{to{transform:translate(3px,-94%) rotate(15deg)}}.preview-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:12px;color:#647065;font-size:12px}.tools-head{padding:19px 18px 14px}.tools-head h3{font:normal 25px Georgia,"Malgun Gothic",serif;margin:5px 0}.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid #d9ccb3;background:#eee7d8}.tabs button{border:0;border-bottom:3px solid transparent;background:none;padding:14px 1px 12px;color:#5c665b;font-size:12px}.tabs button.active,.tabs button[aria-selected="true"]{border-bottom:5px solid #8e3038!important;color:#6e2630!important;font-weight:700!important;background:#fff8e8!important;box-shadow:inset 0 1px 0 #fffdf7!important}.panel{padding:18px;min-height:250px}.panel h4{font:normal 21px Georgia,"Malgun Gothic",serif;margin:0 0 6px}.panel p{font-size:13px;line-height:1.55;color:#687065;margin:4px 0 13px}.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.tile{border:1px solid #d6c7aa;background:#f2ead9;border-radius:7px;padding:7px 3px;color:#354435;font-size:11px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:65px}.tile:hover,.tile.active{border-color:#966738;background:#e9d9b8}.tile img{height:58px;width:58px;object-fit:contain}.linecard{border:1px solid #d6c8ab;border-radius:8px;padding:12px;margin:10px 0;background:#f4ecdb}.row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0;font-size:13px}.row input[type=checkbox]{accent-color:#28503a;width:18px;height:18px}.row input[type=color]{width:38px;height:28px;border:1px solid #b9a98b;background:transparent;padding:1px;border-radius:4px}.rainbow{background:linear-gradient(90deg,#bc4541,#e3ba55,#46845c,#5198ad,#6659a4,#bc4541);height:12px;border-radius:10px;margin:10px 0}.full{width:100%}.actions{padding:14px 18px 18px;border-top:1px solid #d9ccb3;display:flex;gap:8px;flex-wrap:wrap}.actions .btn{flex:1}.swatches{display:flex;gap:8px;flex-wrap:wrap}.swatch{width:34px;height:34px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #b9ab90}.swatch.active{box-shadow:0 0 0 2px #34503b}.frame-sample{width:48px;height:38px;background:#f2e5c9;border:5px double #aa8244}.footer{text-align:center;padding:28px;color:#786b54;font:italic 14px Georgia,serif}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#204332;color:#fff1d3;border-radius:8px;padding:12px 18px;z-index:20;box-shadow:0 3px 14px #0003}.hidden{display:none!important}dialog{border:1px solid #b49c70;border-radius:12px;background:#fbf5e7;color:#283c30;padding:24px;max-width:min(440px,92vw)}dialog::backdrop{background:#0a201aa0}dialog h3{font:normal 25px Georgia,"Malgun Gothic",serif;margin:0 0 10px}dialog p{font-size:14px;line-height:1.6}.dialog-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.dialog-actions .btn{flex:1;min-width:120px}
 .hero-tree canvas{object-fit:contain}.subcolor{font-size:12px;color:#665b43;margin:10px 0 0}.switch{flex-wrap:wrap}.row input[type=range]{min-width:0;accent-color:#426349}.row select{background:#fbf5e7;border:1px solid #b9a98b;border-radius:4px;padding:5px 12px}
 .hero{min-height:0;padding:38px 24px 40px;display:block;text-align:center}
 .hero-main{display:block;padding:0;margin:0 auto;max-width:900px}
@@ -74,14 +74,14 @@ input.spectrum::-moz-range-thumb{width:17px;height:17px;border:3px solid #fff;bo
 <div id="toast" class="toast hidden" role="status"></div>
 <dialog id="shareDialog">
   <h3>카드 보내기</h3>
-  <p id="shareHelp">버튼이 동작하지 않는 경우, 이미지를 길게 눌러 복사하거나 저장할 수 있습니다.</p>
+  <p id="shareHelp">링크 공유 또는 이미지 저장(복사)을 선택하세요. 인앱 브라우저에서는 이미지를 길게 눌러 저장할 수도 있습니다.</p>
   <div style="margin:12px 0;text-align:center;">
     <img id="sharePreview" alt="완성된 크리스마스 카드" style="max-width:100%;max-height:42vh;border-radius:10px;border:1px solid #d5c7a9;-webkit-touch-callout:default;user-select:auto;" />
   </div>
   <div class="dialog-actions">
-    <button class="btn primary" id="copyImageBtn">이미지 복사</button>
-    <button class="btn" id="downloadCardBtn">이미지 저장</button>
-    <button class="btn" id="closeShareBtn">닫기</button>
+    <button class="btn primary" id="shareLinkBtn" type="button">1. 링크 공유</button>
+    <button class="btn" id="saveOrCopyImageBtn" type="button">2. 이미지 저장(복사)</button>
+    <button class="btn" id="closeShareBtn" type="button">3. 닫기</button>
   </div>
 </dialog>
 
@@ -90,169 +90,7 @@ input.spectrum::-moz-range-thumb{width:17px;height:17px;border:3px solid #fff;bo
 <script id="cardSeed" type="application/json">null</script>
 <script id="giftImage" type="application/octet-stream">./assets/gifts.png</script>
 <script>
-(() => {
-  const byId = (id) => document.getElementById(id);
-  const notify = (msg) => (typeof toast === 'function' ? toast(msg) : alert(msg));
-
-  function createSpreadCanvas() {
-    const w = 800, h = 1000, gap = 40, pad = 40;
-    const out = document.createElement('canvas');
-    out.width = w * 2 + gap + pad * 2;
-    out.height = h + pad * 2;
-    const ctx = out.getContext('2d');
-
-    ctx.fillStyle = '#f4efe4';
-    ctx.fillRect(0, 0, out.width, out.height);
-
-    const front = byId('card');
-    if (front) ctx.drawImage(front, pad, pad, w, h);
-
-    const rx = pad + w + gap, ry = pad;
-    ctx.fillStyle = '#f4e7c9';
-    ctx.fillRect(rx, ry, w, h);
-
-    const frame = byId('reverseFrame');
-    if (frame) ctx.drawImage(frame, rx, ry, w, h);
-
-    const recipient = byId('recipient')?.value ?? '';
-    const message = byId('message')?.value ?? '';
-    const sender = byId('sender')?.value ?? '';
-
-    const innerPad = 66, textX = rx + innerPad, maxW = w - innerPad * 2;
-    let y = ry + innerPad + 24;
-
-    ctx.fillStyle = '#493923';
-    ctx.textBaseline = 'top';
-    ctx.font = '26px "Segoe Print", "Brush Script MT", "Malgun Gothic", Georgia, serif';
-
-    if (recipient) ctx.fillText(recipient, textX, y, maxW);
-    y += 58;
-
-    const lineHeight = 43, bottomLimit = ry + h - innerPad - 60;
-    ctx.strokeStyle = 'rgba(173, 150, 116, 0.35)';
-    ctx.lineWidth = 1;
-    for (let ly = y + lineHeight - 6; ly < bottomLimit; ly += lineHeight) {
-      ctx.beginPath();
-      ctx.moveTo(textX, ly);
-      ctx.lineTo(textX + maxW, ly);
-      ctx.stroke();
-    }
-
-    for (const para of message.split('\n')) {
-      let line = '';
-      for (const ch of para) {
-        const test = line + ch;
-        if (ctx.measureText(test).width > maxW && line) {
-          if (y + lineHeight > bottomLimit) break;
-          ctx.fillText(line, textX, y);
-          line = ch;
-          y += lineHeight;
-        } else {
-          line = test;
-        }
-      }
-      if (y + lineHeight <= bottomLimit) {
-        ctx.fillText(line, textX, y);
-        y += lineHeight;
-      }
-    }
-
-    if (sender) {
-      ctx.textAlign = 'right';
-      ctx.fillText(sender, textX + maxW, ry + h - innerPad - 36, maxW);
-      ctx.textAlign = 'left';
-    }
-    return out;
-  }
-
-  function toPngBlob(canvas) {
-    return new Promise((resolve, reject) => {
-      canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error('PNG_FAIL'))), 'image/png');
-    });
-  }
-
-  function downloadPng(blob, filename = 'christmas-card.png') {
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = filename;
-    document.body.append(a);
-    a.click();
-    a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 30000);
-  }
-
-  async function copyImageToClipboard(blobPromise) {
-    if (!navigator.clipboard?.write || typeof ClipboardItem === 'undefined') {
-      throw new Error('CLIPBOARD_UNSUPPORTED');
-    }
-    await navigator.clipboard.write([new ClipboardItem({ 'image/png': blobPromise })]);
-  }
-
-  let cachedBlob = null;
-  let cachedPreviewUrl = null;
-
-  async function prepareCard() {
-    if (typeof selected === 'number' && selected !== -1 && typeof render === 'function') {
-      selected = -1;
-      render(ctx, state, performance.now(), -1);
-      const delBtn = byId('deleteSelected');
-      if (delBtn) delBtn.disabled = true;
-    }
-    const blob = await toPngBlob(createSpreadCanvas());
-    cachedBlob = blob;
-    if (cachedPreviewUrl) URL.revokeObjectURL(cachedPreviewUrl);
-    cachedPreviewUrl = URL.createObjectURL(blob);
-    const preview = byId('sharePreview');
-    if (preview) preview.src = cachedPreviewUrl;
-    return blob;
-  }
-
-  const shareBtn = byId('share');
-  const dialog = byId('shareDialog');
-  if (!shareBtn) return;
-
-  const freshBtn = shareBtn.cloneNode(true);
-  shareBtn.replaceWith(freshBtn);
-
-  freshBtn.addEventListener('click', async () => {
-    try {
-      await prepareCard();
-      if (dialog?.showModal) dialog.showModal();
-      else dialog?.setAttribute('open', '');
-    } catch {
-      notify('카드 이미지 생성에 실패했습니다.');
-    }
-  });
-
-  byId('copyImageBtn')?.addEventListener('click', async () => {
-    try {
-      const blob = cachedBlob || (await prepareCard());
-      await copyImageToClipboard(blob);
-      notify('이미지 복사 완료! 원하는 곳에 붙여넣기 하세요.');
-    } catch {
-      notify('직접 복사가 제한된 환경입니다. 위 이미지를 길게 눌러 복사하세요.');
-    }
-  });
-
-  byId('downloadCardBtn')?.addEventListener('click', async () => {
-    try {
-      const blob = cachedBlob || (await prepareCard());
-      downloadPng(blob);
-      notify('PNG 파일로 저장했습니다.');
-    } catch {
-      notify('저장에 실패했습니다.');
-    }
-  });
-
-  byId('closeShareBtn')?.addEventListener('click', () => {
-    if (dialog?.close) dialog.close();
-    else dialog?.removeAttribute('open');
-  });
-})();
-
 const $=id=>document.getElementById(id);
-const initialHTML='<!doctype html>\n'+document.documentElement.outerHTML;
 const assets=JSON.parse($('assetData').textContent);
 assets.gifts={src:$('giftImage').textContent,box:[0,0,1920,1080]};
 const names={
@@ -261,7 +99,7 @@ const names={
  'red-green-striped-ornam':'빨강·초록 줄무늬','red-star-ornament':'빨간 별 빈티지',
  'vint_ornam_1_red':'버건디 물방울','vintage-blue-pearl':'블루 펄 물방울',
  'vintage-ivory-spiral-glass':'아이보리 나선 유리','candy-cane-wide':'캔디 케인',
- 'gingerbread-round-smile':'진저브레드맨','silver-white-snowflake-bold':'눈송이','snowman-centered':'눈사람','bow-ornament':'리본','tree-top-gold-starburst':'광선별','custom-bauble':'커스텀'
+ 'gingerbread-round-smile':'진저브레드맨','silver-white-snowflake-bold':'눈송이','snowman-centered':'눈사람','bow-ornament':'리본','tree-top-gold-five-point':'오각별','tree-top-gold-starburst':'광선별','custom-bauble':'커스텀'
 };
 const categories=[
  ['기본 구슬',['bauble-red-vivid','bauble-green-vivid','bauble-blue-vivid','bauble-silver-vivid','gold','custom-bauble']],
@@ -296,7 +134,7 @@ function valid(s){
  lights:[firstLight].map(l=>({color:color(l.color)?l.color:'#ffffff',on:l.on!==false,multi:colorCount>1,blink:!!l.blink,density:clamp(Number(l.density??50),0,100),turns:clamp(Math.round(Number(l.turns)||6),2,9),count:colorCount,colors:[0,1,2].map(i=>color(l.colors?.[i])?l.colors[i]:['#e84949','#f5cc55','#49b86a'][i])})),
  trim:{beads:!!s.trim?.beads,glitter:!!s.trim?.glitter,beadColor:color(s.trim?.beadColor)?s.trim.beadColor:color(s.trim?.color)?s.trim.color:'#e5c073',glitterColor:color(s.trim?.glitterColor)?s.trim.glitterColor:color(s.trim?.color)?s.trim.color:'#e5c073',
  glitterTurns:clamp(Math.round(Number(s.trim?.glitterTurns)||5),2,10),glitterSize:clamp(Number(s.trim?.glitterSize??50),1,100),ribbon:!!s.trim?.ribbon,ribbonColor:color(s.trim?.ribbonColor)?s.trim.ribbonColor:'#a72736',
- ribbonWidth:clamp(Number(s.trim?.ribbonWidth)||18,6,40),turns:clamp(Number(s.trim?.turns)||5,2,11)},
+ ribbonWidth:clamp(Number(s.trim?.ribbonWidth)||18,6,40),turns:clamp(Math.round(Number(s.trim?.turns)||5),2,11)},
  base:{gifts:s.base?.gifts!==false,skirt:s.base?.skirt!==false,track:!!s.base?.track},
  baubleScale:clamp(Number(s.baubleScale)||100,50,150),ornamentScales:[0,1,2].map(i=>clamp(Number(s.ornamentScales?.[i]??(i===0?s.baubleScale:100))||100,50,150)),sizeVersion:3,items:s.items.slice(0,100).filter(o=>o&&(names[o.type]||o.type==='ribbon')&&Number.isFinite(o.x)&&Number.isFinite(o.y)&&Number.isFinite(o.size)).map(o=>({type:o.type,x:clamp(o.x,.02,.98),y:clamp(o.y,.04,.96),size:clamp(updatedSize(o,s.sizeVersion),25,160),...(o.type==='ribbon'?{color:color(o.color)?o.color:'#a72736'}:o.type==='bow-ornament'?{color:color(o.color)?o.color:base.bowColor}:o.type==='custom-bauble'?{color:o.color==='#d9789c'?base.customBaubleColor:color(o.color)?o.color:base.customBaubleColor}:{})})),
  recipient:String(s.recipient||'').slice(0,60),message:String(s.message||'').slice(0,1600),sender:String(s.sender||'').slice(0,60)};
@@ -334,7 +172,6 @@ function drawAsset(c,type,x,y,w,h){
  const b=imageBox(type),im=images[type];if(b&&im&&((im.naturalWidth||im.width)>0))c.drawImage(im,...b,x,y,w,h);
 }
 function drawTintedAsset(c,type,x,y,w,h,color){const b=imageBox(type),im=images[type];if(!b||!im||!(im.naturalWidth||im.width))return;const tmp=document.createElement('canvas');tmp.width=Math.max(1,Math.ceil(w));tmp.height=Math.max(1,Math.ceil(h));const g=tmp.getContext('2d');g.drawImage(im,...b,0,0,tmp.width,tmp.height);const image=g.getImageData(0,0,tmp.width,tmp.height),rgb=[1,3,5].map(i=>parseInt(color.slice(i,i+2),16));for(let i=0;i<image.data.length;i+=4){const p=image.data,lum=.2126*p[i]+.7152*p[i+1]+.0722*p[i+2];if(p[i+3]===0||lum<72)continue;const mix=Math.min(1,(lum-72)/150),factor=.48+.52*lum/255;for(let k=0;k<3;k++)p[i+k]=p[i+k]*(1-mix)+Math.min(255,rgb[k]*factor)*mix}g.putImageData(image,0,0);c.drawImage(tmp,x,y,w,h)}
-function drawBow(c,x,y,w,h,color){c.save();c.translate(x+w/2,y+h/2);c.scale(w/120,h/90);c.fillStyle=color;c.strokeStyle='#4a211dcc';c.lineWidth=2.3;c.lineJoin='miter';c.beginPath();c.moveTo(-4,-2);c.lineTo(-38,-25);c.quadraticCurveTo(-55,-37,-56,-18);c.quadraticCurveTo(-56,-5,-12,4);c.lineTo(-24,26);c.lineTo(-8,20);c.lineTo(-2,9);c.lineTo(3,9);c.lineTo(9,20);c.lineTo(24,26);c.lineTo(12,4);c.quadraticCurveTo(56,-5,56,-18);c.quadraticCurveTo(55,-37,38,-25);c.lineTo(4,-2);c.closePath();c.fill();c.stroke();c.beginPath();c.moveTo(-4,-2);c.lineTo(-14,34);c.lineTo(-3,25);c.lineTo(0,7);c.lineTo(4,7);c.lineTo(8,25);c.lineTo(18,34);c.lineTo(8,-2);c.closePath();c.fill();c.stroke();c.fillStyle=color;c.beginPath();c.moveTo(-8,-8);c.lineTo(0,-12);c.lineTo(8,-8);c.lineTo(8,3);c.lineTo(0,8);c.lineTo(-8,3);c.closePath();c.fill();c.stroke();c.restore()}
 function drawCustomBauble(c,x,y,w,h,color){const r=Math.min(w,h)*.38,cx=x+w/2,cy=y+h*.5;c.save();c.beginPath();c.ellipse(cx+2,cy+r*.82,r*.8,r*.18,0,0,Math.PI*2);c.fillStyle='#3c293044';c.fill();const g=c.createRadialGradient(cx-r*.35,cy-r*.4,r*.08,cx,cy,r);g.addColorStop(0,'#fff8e7');g.addColorStop(.2,color);g.addColorStop(1,'#382d2c');c.fillStyle=g;c.beginPath();c.arc(cx,cy,r,0,Math.PI*2);c.fill();c.strokeStyle='#493629';c.stroke();c.beginPath();c.ellipse(cx-r*.3,cy-r*.35,r*.12,r*.22,-.6,0,Math.PI*2);c.fillStyle='#fff9e7bb';c.fill();c.restore()}
 function itemBox(o,s=state){
  const b=o.type==='ribbon'?[0,0,1.35,1]:imageBox(o.type);
@@ -442,11 +279,9 @@ function drawFrame(c,f,scene,frameColor='#bd3936',vineBgColor='#bd3936'){
   vine(70,730,0);vine(70,730,1);vine(70,930,2);vine(70,930,3);
   flower(42,42,1.03);flower(758,42,1.03);flower(42,958,1.03);flower(758,958,1.03);
   flower(400,42,.77);flower(400,958,.77);flower(42,500,.77);flower(758,500,.77);
-  // Fine, slightly uneven ink accents keep the foliage hand-drawn.
   for(let i=0;i<48;i++){const x=70+rnd()*660,y=70+rnd()*860;if(x>90&&x<710&&y>90&&y<910)continue;c.beginPath();c.moveTo(x,y);c.quadraticCurveTo(x+4,y-3,x+8,y);c.strokeStyle=i%2?'#66333088':'#31452f88';c.lineWidth=1;c.stroke()}
   c.restore();return;
  }
- const col={gold:'#c5a264',red:'#a74a44',green:'#244b35'}[f];
   c.save();c.strokeStyle=frameColor;c.lineWidth=10;c.strokeRect(15,15,W-30,H-30);c.lineWidth=4;c.strokeRect(30,30,W-60,H-60);c.restore();
 }
 function ellipse(c,x,y,rx,ry,fill,stroke){
@@ -457,7 +292,6 @@ function poly(c,pts,fill,stroke){
  c.beginPath();pts.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.closePath();
  c.fillStyle=fill;c.fill();if(stroke){c.strokeStyle=stroke;c.lineWidth=2;c.stroke()}
 }
-// Front-facing curves in the spaces between the light rows.
 function trimTrack(gap,fraction,rows=6){
  const lights=lightPoints(0,1,true,rows),r=treeRect(),pts=[];
  for(let j=0;j<23;j++){
@@ -564,10 +398,8 @@ function drawSkirt(c,s){
   c.strokeStyle=i%2?'#dec47e':'#6f2630';c.lineWidth=i%2?5:2.5;c.lineCap='round';c.lineJoin='round';c.stroke();
  }
  c.restore();
- // Draw the exposed trunk over the panel seams, without a circular collar.
  c.fillStyle='#705039';c.fillRect(392,834,16,25);
- c.strokeStyle='#4b2b21';c.lineWidth=2;c.beginPath();c.moveTo(392,834);c.lineTo(392,858);c.moveTo(408,834);c.lineTo(408,858);c.stroke();
- // Repaint the curved hem over the panel ends for a continuous edge.
+ c.strokeStyle='#4b2b21';c.lineWidth=2;c.beginPath();c.moveTo(392,834);c.moveTo(392,858);c.moveTo(408,834);c.lineTo(408,858);c.stroke();
  c.beginPath();c.moveTo(548,916);c.quadraticCurveTo(400,936,252,916);c.strokeStyle='#4b2b21';c.lineWidth=6;c.lineCap='round';c.stroke();
  c.restore();
 }
@@ -578,10 +410,9 @@ function drawTrack(c,s){
  for(let i=0;i<40;i++){const a=i*Math.PI/20,x=400+245*Math.cos(a),y=949+23*Math.sin(a);c.beginPath();c.moveTo(x-5*Math.cos(a),y-5*Math.sin(a));c.lineTo(x+5*Math.cos(a),y+5*Math.sin(a));c.lineWidth=3;c.strokeStyle='#b79b71';c.stroke()}
  c.fillStyle='#a73836';c.fillRect(440,923,54,20);c.fillStyle='#244c3b';c.fillRect(472,904,22,23);c.fillStyle='#cba562';c.fillRect(469,901,28,4);c.fillStyle='#cba562';c.fillRect(441,914,7,12);
  for(const x of [450,478,489])ellipse(c,x,944,6,6,'#33352b','#c59d5c');c.fillStyle='#476747';c.fillRect(500,928,37,15);ellipse(c,508,944,5,5,'#34352c');ellipse(c,529,944,5,5,'#34352c');c.restore();
-}function drawBase(c,s){
-  if(s.base.gifts){
- drawAsset(c,'gifts',70,710,660,330);
 }
+function drawBase(c,s){
+ if(s.base.gifts)drawAsset(c,'gifts',70,710,660,330);
 }
 function drawTopper(c,s){
  if(s.topper==='none')return;
@@ -596,101 +427,6 @@ function drawTopper(c,s){
  for(let i=0;i<data.length;i+=4){if(!data[i+3])continue;const rr=data[i],gg=data[i+1],bb=data[i+2];if(rr<150&&gg<118&&bb<88)continue;const light=clamp((rr*.30+gg*.59+bb*.11)/180,.48,1.28);data[i]=Math.min(255,target[0]*light);data[i+1]=Math.min(255,target[1]*light);data[i+2]=Math.min(255,target[2]*light)}
  g.putImageData(pixels,0,0);
  c.drawImage(layer,x,y,w,h);
-}
-// Illustrated rooms are painted once and reused at card resolution.
-const sceneCache={};
-function sceneArt(kind){
- if(sceneCache[kind])return sceneCache[kind];
- const layer=document.createElement('canvas');layer.width=W;layer.height=H;
- const g=layer.getContext('2d');let seed=kind==='window'?741:312;
- const rnd=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296};
- function box(x,y,w,h,col){g.fillStyle=col;g.fillRect(x,y,w,h)}
- function line(x,y,X,Y,col,w=1){g.beginPath();g.moveTo(x,y);g.lineTo(X,Y);g.strokeStyle=col;g.lineWidth=w;g.stroke()}
- function shape(pts,col,edge,w=1){
-  g.beginPath();pts.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.closePath();
-  g.fillStyle=col;g.fill();if(edge){g.strokeStyle=edge;g.lineWidth=w;g.stroke()}
- }
- function oval(x,y,rx,ry,col,edge){g.beginPath();g.ellipse(x,y,rx,ry,0,0,Math.PI*2);g.fillStyle=col;g.fill();if(edge){g.strokeStyle=edge;g.lineWidth=1.5;g.stroke()}}
- function curve(points,col,w){g.beginPath();g.moveTo(points[0],points[1]);g.bezierCurveTo(...points.slice(2));g.strokeStyle=col;g.lineWidth=w;g.lineCap='round';g.stroke()}
- function hatch(x,y,w,h,n,col){
-  for(let i=0;i<n;i++){let a=x+rnd()*w,b=y+rnd()*h;line(a,b,a+3+rnd()*9,b-2-rnd()*3,col,.5+rnd()*.6)}
- }
- function leaf(x,y,a,len,col){
-  g.save();g.translate(x,y);g.rotate(a);
-  shape([[0,0],[len*.42,-len*.17],[len,0],[len*.43,len*.13]],col);
-  line(0,0,len*.82,0,'#c3b27a65',.8);g.restore();
- }
- function sprig(x,y,a,len){
-  g.save();g.translate(x,y);g.rotate(a);line(0,0,len,0,'#82754a',2);
-  const cols=['#264735','#355a40','#456447','#526e4d','#304d37'];
-  for(let j=1;j<10;j++){let u=len*j/10;for(const s of [-1,1]){
-   leaf(u,0,s*(.55+rnd()*.42),len*(.22+rnd()*.13)*(1-j/17),cols[Math.floor(rnd()*cols.length)]);
-  }}g.restore();
- }
- function wreath(x,y,r){
-  oval(x,y,r*.85,r*.85,'#4b3829','#866844');oval(x,y,r*.53,r*.53,'#533d32','#8b714d');
-  for(let i=0;i<28;i++){let a=i*Math.PI*2/28; sprig(x+Math.cos(a)*r*.68,y+Math.sin(a)*r*.68,a+Math.PI/2,r*.45)}
-  for(let i=0;i<14;i++){let a=i*Math.PI*2/14;oval(x+Math.cos(a)*r*.75,y+Math.sin(a)*r*.75,3.5,3.5,'#b8493a','#752c2a')}
-  shape([[x,y+r*.65],[x-22,y+r*.56],[x-19,y+r*.78],[x,y+r*.71],[x+20,y+r*.8],[x+22,y+r*.56]],'#a33832','#702b28');
- }
- function gift(x,y,w,h,col){
-  shape([[x,y],[x+w,y+1],[x+w-1,y+h],[x+1,y+h]],col,'#573b2b',2);
-  box(x+w*.44,y,w*.13,h,'#c5a365');box(x,y+5,w,3,'#d4b478');
-  curve([x+w/2,y,x+w*.05,y-17,x+w*.2,y-18,x+w/2,y],'#d7b878',3);
-  curve([x+w/2,y,x+w*.95,y-17,x+w*.8,y-18,x+w/2,y],'#d7b878',3);
-  hatch(x+3,y+10,w-8,Math.max(1,h-14),20,'#e2c68a35');
- }
- if(kind==='window'){
-  box(0,0,W,H,'#3b3030');
-  for(let x=-20;x<W;x+=42)for(let y=0;y<H;y+=60){
-   let xx=x+((Math.floor(y/60)%2)*21);
-   shape([[xx,y+8],[xx+3,y+14],[xx,y+20],[xx-3,y+14]],'#6a5045');
-  }
-  // The window is larger than the tree and opens onto a snowy night.
-  box(0,850,W,150,'#644536');
-  for(let y=856;y<1000;y+=25){
-   line(0,y,W,y+2,'#967154',2);
-   line((y%3)*240+80,y,(y%3)*240+86,y+25,'#51382c',1.4);
-  }
-  hatch(0,855,W,145,650,'#c39a6b42');
-  box(49,47,702,801,'#60483b');box(57,55,686,787,'#a18463');
-  box(66,64,668,777,'#493e36');
-  const sky=g.createLinearGradient(0,65,0,1000);sky.addColorStop(0,'#151728');sky.addColorStop(.6,'#27283a');sky.addColorStop(1,'#4a4650');
-  box(75,72,650,760,sky);
-  g.save();g.beginPath();g.rect(75,72,650,760);g.clip();
-  for(let i=0;i<740;i++){
-   let x=75+rnd()*650,y=74+rnd()*755,r=.5+rnd()*1.7;
-   oval(x,y,r,r*.8,['#aaa8a0','#ded0ad','#82818b','#bcb3a1'][i%4]);
-  }
-  g.restore();
-  for(const x of [75,235,400,565,725]){
-   shape([[x-5,69],[x+5,70],[x+6,840],[x-5,841]],'#967b5b','#554438',1.6);
-   line(x-2,75,x-2,836,'#c1a17a',1.5);hatch(x-3,78,5,750,55,'#59473988');
-  }
-  for(const y of [72,260,450,641,832]){
-   shape([[70,y-5],[730,y-4],[731,y+6],[69,y+5]],'#967b5b','#514234',1.6);
-   line(75,y-2,726,y-1,'#c5a780',1.5);
-  }
-  shape([[49,840],[750,839],[770,851],[30,854]],'#ad8b67','#594233',2);
-  box(40,854,720,10,'#74513a');line(44,856,755,855,'#b58d65',1.5);
- }else{
-  const wall=g.createLinearGradient(0,0,0,820);wall.addColorStop(0,'#e1d6c0');wall.addColorStop(1,'#cbbb9e');box(0,0,W,820,wall);
-  for(let x=34;x<W;x+=78){
-   line(x,0,x+1,820,'#a4937555',1);
-   for(let y=42;y<790;y+=92){
-    line(x,y+20,x,y-18,'#5e7655',1.5);oval(x-9,y-7,5,2.5,'#657c57');oval(x+9,y-13,5,2.5,'#6b8159');oval(x-8,y+7,4.5,2.5,'#78855e');oval(x+8,y+1,4.5,2.5,'#74835a');oval(x,y-22,3.5,3.5,'#a9453b');oval(x+4,y-20,3,3,'#bc5a43');
-   }
-  }
-  box(0,820,W,180,'#765039');line(0,822,W,820,'#4d3629',4);
-  for(let y=860;y<1000;y+=46){const tone=y%3===0?'#9b7150':'#674530';line(0,y,W,y+2,tone,2);for(let x=(Math.floor(y/46)%2)*95;x<W;x+=190){line(x,y-40,x+7,y+1,'#4d362b',1.5);oval(x+55,y-18,15,2,'#a07a59')}}
-  for(let i=0;i<220;i++){let x=rnd()*W,y=825+rnd()*175;line(x,y,x+12+rnd()*25,y+(rnd()-.5)*2,i%2?'#b28a6344':'#3d2b2044',.8+rnd()*1.2)}
- }
- // Fine paper and ink marks soften the straight architectural edges.
- for(let i=0;i<32000;i++){
-  let x=rnd()*W,y=rnd()*H;
-  box(x,y,.6+rnd()*1.5,.5+rnd()*1.1,i%2?'#e3c79b1c':'#21191220');
- }
- sceneCache[kind]=layer;return layer;
 }
 let paperEdgeLayer=null;
 function paperEdges(){
@@ -720,7 +456,6 @@ function paperEdges(){
   pixels.data[i+3]=alpha;
  }
  g.putImageData(pixels,0,0);
- // Short, irregular fibers along the paper's edges.
  g.lineCap='round';
  for(let i=0;i<6500;i++){
   const side=Math.floor(random()*4),d=Math.pow(random(),1.8)*56;
@@ -737,7 +472,6 @@ function paintScene(c,s){
  c.fillStyle=s.bg;c.fillRect(0,0,W,H);
  c.drawImage(paperEdges(),0,0);
 }
-
 function sceneTransform(s){return {x:10,y:40,k:.975}}
 function render(c,s,time,mark=-1){
  c.clearRect(0,0,W,H);paintScene(c,s);
@@ -840,11 +574,11 @@ function renderPanel(){
 function renderPanelContent(){
  const p=$('panel');
  if(tab==='lights'){
-  p.innerHTML='<p>전원과 색상, 전구 간격을 조절하세요. 사용할 색은 최대 3개까지 고를 수 있어요.</p>'+ 
+  p.innerHTML='<p>전원과 색상, 전구 간격을 조절하세요. 사용할 색은 최대 3개까지 고를 수 있어요.</p>'+
    state.lights.map((l,i)=>'<div class="linecard">'+
     '<label class="row">전구 켜기 <input type="checkbox" data-on="'+i+'" '+(l.on!==false?'checked':'')+'></label>'+
-    '<label class="row">사용할 색 수 (최대 3) <select data-count="'+i+'">'+[1,2,3].map(n=>'<option '+((l.count||1)===n?'selected':'')+'>'+n+'</option>').join('')+'</select></label>'+ 
-    (l.multi? 
+    '<label class="row">사용할 색 수 (최대 3) <select data-count="'+i+'">'+[1,2,3].map(n=>'<option '+((l.count||1)===n?'selected':'')+'>'+n+'</option>').join('')+'</select></label>'+
+    (l.multi?
       l.colors.map((col,j)=>(j<(l.count||3)?'<div class="subcolor">색상 '+(j+1)+'</div>'+colorBar('light'+i+'c'+j,col):'')).join(''):
       colorBar('light'+i,l.color))+
     turnsControl('lightTurns'+i,l.turns||6)+
@@ -860,7 +594,7 @@ function renderPanelContent(){
   p.querySelectorAll('[data-blink]').forEach(e=>e.onchange=()=>{state.lights[+e.dataset.blink].blink=e.checked;redraw()});
   p.querySelectorAll('[data-density]').forEach(e=>e.oninput=()=>{state.lights[+e.dataset.density].density=+e.value;redraw()});
  }else if(tab==='ribbon'){
-  p.innerHTML='<p>전구 줄 사이에 리본을 두르고 색상과 두께를 조절하세요.</p>'+ 
+  p.innerHTML='<p>전구 줄 사이에 리본을 두르고 색상과 두께를 조절하세요.</p>'+
    '<label class="row">띠 리본 켜기 <input type="checkbox" id="wrapOn" '+(state.trim.ribbon?'checked':'')+'></label>'+
    colorBar('wrap',state.trim.ribbonColor)+
    '<label class="row">띠 두께 <input type="range" id="wrapWidth" min="6" max="40" value="'+state.trim.ribbonWidth+'"></label>'+
@@ -872,7 +606,7 @@ function renderPanelContent(){
  }else if(tab==='glitter'){
   p.innerHTML='<p>트리 전체에 반짝이는 장식을 흩뿌려요.</p>'+
    '<label class="row">글리터 켜기 <input type="checkbox" id="glitterOn" '+(state.trim.glitter?'checked':'')+'></label>'+colorBar('glitter',state.trim.glitterColor)+
-   '<label class="row">글리터 양 <span><output id="glitterAmountValue">'+(state.trim.glitterTurns||5)+'</output> <input type="range" id="glitterAmount" min="2" max="10" value="'+(state.trim.glitterTurns||5)+'"></span></label>'+ 
+   '<label class="row">글리터 양 <span><output id="glitterAmountValue">'+(state.trim.glitterTurns||5)+'</output> <input type="range" id="glitterAmount" min="2" max="10" value="'+(state.trim.glitterTurns||5)+'"></span></label>'+
    '<label class="row">글리터 크기 <span><output id="glitterSizeValue">'+(state.trim.glitterSize??50)+'%</output> <input type="range" id="glitterSize" min="1" max="100" value="'+(state.trim.glitterSize??50)+'"></span></label>';
   $('glitterOn').onchange=e=>{state.trim.glitter=e.target.checked;redraw()};
   bindColor('glitter',v=>{state.trim.glitterColor=v;redraw()});
@@ -888,7 +622,7 @@ function renderPanelContent(){
   }else{
    p.innerHTML='<p>장식을 고른 뒤 트리를 여러 번 눌러 반복 배치하세요. 배치를 마치면 놓인 장식을 끌어서 옮길 수 있어요.</p>'+
     '<div class="switch" style="margin-bottom:12px">'+categories.map(([n],i)=>'<button data-cat="'+i+'" class="'+(i===category?'active':'')+'">'+n+'</button>').join('')+'</div>'+
-    '<div class="tiles">'+categories[category][1].map(k=>'<button class="tile '+(choice===k?'active':'')+'" data-type="'+k+'" aria-pressed="'+(choice===k)+'">'+(k==='custom-bauble'?'<span style="position:relative;display:block;width:52px;height:58px"><em style="position:absolute;top:8px;left:6px;width:41px;height:41px;border:1px solid #724453;border-radius:50%;background:radial-gradient(circle at 32% 25%,#fff9ed 0 4%,#f3bad0 12%,'+state.customBaubleColor+' 40%,#bc5578 72%,#673848 100%);box-shadow:2px 4px 4px #33261f55,inset -3px -3px 6px #47202b77,inset 2px 2px 5px #fff9"></em><strong style="position:absolute;z-index:1;top:15px;left:14px;width:8px;height:4px;border-radius:50%;background:#fff9e8bb;transform:rotate(-35deg)"></strong></span>':'<img alt="" style="'+(k==='bauble-silver-vivid'?'filter:grayscale(.78) brightness(1.13) saturate(.45)':'')+'" src="'+assets[k].src+'">')+'<span>'+names[k]+'</span></button>').join('')+'</div>'+ 
+    '<div class="tiles">'+categories[category][1].map(k=>'<button class="tile '+(choice===k?'active':'')+'" data-type="'+k+'" aria-pressed="'+(choice===k)+'">'+(k==='custom-bauble'?'<span style="position:relative;display:block;width:52px;height:58px"><em style="position:absolute;top:8px;left:6px;width:41px;height:41px;border:1px solid #724453;border-radius:50%;background:radial-gradient(circle at 32% 25%,#fff9ed 0 4%,#f3bad0 12%,'+state.customBaubleColor+' 40%,#bc5578 72%,#673848 100%);box-shadow:2px 4px 4px #33261f55,inset -3px -3px 6px #47202b77,inset 2px 2px 5px #fff9"></em><strong style="position:absolute;z-index:1;top:15px;left:14px;width:8px;height:4px;border-radius:50%;background:#fff9e8bb;transform:rotate(-35deg)"></strong></span>':'<img alt="" style="'+(k==='bauble-silver-vivid'?'filter:grayscale(.78) brightness(1.13) saturate(.45)':'')+'" src="'+assets[k].src+'">')+'<span>'+names[k]+'</span></button>').join('')+'</div>'+
     '<label class="row" style="margin-top:12px">오너먼트 크기 <span><output id="baubleScaleValue">'+state.ornamentScales[category]+'%</output> <input type="range" id="baubleScale" min="50" max="150" step="5" value="'+state.ornamentScales[category]+'"></span></label>'+(category===0?'<label class="row">커스텀 구슬 색상 <input type="color" id="customBaubleColor" value="'+state.customBaubleColor+'"></label>':'')+
     '<button class="btn full" id="autoAdd" style="margin-top:12px" '+(!choice||choice==='ribbon'?'disabled':'')+'>선택한 장식 자동 배치</button>'+
     (choice?'<button class="btn full" id="finishPlacement" style="margin-top:8px">반복 배치 끝내기</button>':'');
@@ -1047,7 +781,150 @@ $('confirmReset').onclick=()=>{
  else{const letter={recipient:state.recipient,message:state.message,sender:state.sender};state={...fresh(),...letter};selected=-1;choice=null;drag=null;category=0;ornamentSubtab='topper';redraw();renderTabs();renderPanel();hint();toast('트리 꾸미기를 초기화했어요.')}
  $('resetDialog').close();
 };
-const hosted=location.protocol==='https:';
+
+function createSpreadCanvas(){
+ const w=800,h=1000,gap=40,pad=40;
+ const out=document.createElement('canvas');
+ out.width=w*2+gap+pad*2;out.height=h+pad*2;
+ const g=out.getContext('2d');
+ g.fillStyle='#f4efe4';g.fillRect(0,0,out.width,out.height);
+ if(card)g.drawImage(card,pad,pad,w,h);
+ const rx=pad+w+gap,ry=pad;
+ g.fillStyle='#f4e7c9';g.fillRect(rx,ry,w,h);
+ const frame=$('reverseFrame');
+ if(frame)g.drawImage(frame,rx,ry,w,h);
+ const recipient=$('recipient')?.value??state.recipient??'';
+ const message=$('message')?.value??state.message??'';
+ const sender=$('sender')?.value??state.sender??'';
+ const innerPad=66,textX=rx+innerPad,maxW=w-innerPad*2;
+ let y=ry+innerPad+24;
+ g.fillStyle='#493923';g.textBaseline='top';
+ g.font='26px "Segoe Print", "Brush Script MT", "Malgun Gothic", Georgia, serif';
+ if(recipient)g.fillText(recipient,textX,y,maxW);
+ y+=58;
+ const lineHeight=43,bottomLimit=ry+h-innerPad-60;
+ g.strokeStyle='rgba(173, 150, 116, 0.35)';g.lineWidth=1;
+ for(let ly=y+lineHeight-6;ly<bottomLimit;ly+=lineHeight){
+  g.beginPath();g.moveTo(textX,ly);g.lineTo(textX+maxW,ly);g.stroke();
+ }
+ for(const para of message.split('\n')){
+  let line='';
+  for(const ch of para){
+   const test=line+ch;
+   if(g.measureText(test).width>maxW&&line){
+    if(y+lineHeight>bottomLimit)break;
+    g.fillText(line,textX,y);line=ch;y+=lineHeight;
+   }else line=test;
+  }
+  if(y+lineHeight<=bottomLimit){g.fillText(line,textX,y);y+=lineHeight;}
+ }
+ if(sender){
+  g.textAlign='right';g.fillText(sender,textX+maxW,ry+h-innerPad-36,maxW);g.textAlign='left';
+ }
+ return out;
+}
+function dataUrlToBlob(dataUrl){
+ const [meta,b64]=dataUrl.split(',');
+ const mime=/:(.*?);/.exec(meta)?.[1]||'image/png';
+ const bin=atob(b64);
+ const arr=new Uint8Array(bin.length);
+ for(let i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);
+ return new Blob([arr],{type:mime});
+}
+function downloadDataUrl(dataUrl,filename='christmas-card.png'){
+ const a=document.createElement('a');
+ a.href=dataUrl;a.download=filename;
+ document.body.append(a);a.click();a.remove();
+}
+function buildShareUrl(){
+ state.recipient=$('recipient')?.value??state.recipient??'';
+ state.message=$('message')?.value??state.message??'';
+ state.sender=$('sender')?.value??state.sender??'';
+ const u=new URL(location.href);
+ u.search='';u.hash='#view='+encode(valid(state));
+ return u.toString();
+}
+async function copyText(text){
+ if(navigator.clipboard?.writeText){
+  await navigator.clipboard.writeText(text);
+  return true;
+ }
+ const ta=document.createElement('textarea');
+ ta.value=text;ta.style.position='fixed';ta.style.opacity='0';
+ document.body.append(ta);ta.select();
+ const ok=document.execCommand('copy');
+ ta.remove();return ok;
+}
+
+let cachedDataUrl=null,cachedBlob=null;
+const shareDialog=$('shareDialog');
+async function prepareShareDialog(){
+ if(selected!==-1){selected=-1;redraw();renderPanel();hint();}
+ const spread=createSpreadCanvas();
+ cachedDataUrl=spread.toDataURL('image/png');
+ cachedBlob=dataUrlToBlob(cachedDataUrl);
+ $('sharePreview').src=cachedDataUrl;
+ $('shareHelp').textContent='링크 공유 또는 이미지 저장(복사)을 선택하세요. 인앱 브라우저에서는 이미지를 길게 눌러 저장할 수도 있습니다.';
+}
+$('share').onclick=async()=>{
+ try{
+  await prepareShareDialog();
+  if(shareDialog.showModal)shareDialog.showModal();
+  else shareDialog.setAttribute('open','');
+ }catch{toast('카드 이미지 생성에 실패했어요.')}
+};
+$('shareLinkBtn').onclick=async()=>{
+ const url=buildShareUrl();
+ try{
+  if(navigator.share){
+   await navigator.share({title:'크리스마스 트리 카드',url});
+   toast('링크를 공유했어요.');
+   return;
+  }
+ }catch(e){if(e?.name==='AbortError')return;}
+ try{
+  await copyText(url);
+  toast('카드 링크를 복사했어요.');
+ }catch{
+  $('shareHelp').textContent='링크 복사 권한이 제한되어 있습니다: '+url;
+  toast('링크를 확인해 복사해 주세요.');
+ }
+};
+$('saveOrCopyImageBtn').onclick=async()=>{
+ const dataUrl=cachedDataUrl||createSpreadCanvas().toDataURL('image/png');
+ const blob=cachedBlob||dataUrlToBlob(dataUrl);
+ try{
+  const file=new File([blob],'christmas-card.png',{type:'image/png'});
+  if(navigator.share&&navigator.canShare?.({files:[file]})){
+   await navigator.share({files:[file],title:'크리스마스 트리 카드'});
+   toast('공유/저장 메뉴를 열었어요.');
+   return;
+  }
+ }catch(e){if(e?.name==='AbortError')return;}
+ let copied=false;
+ try{
+  if(navigator.clipboard?.write&&typeof ClipboardItem!=='undefined'){
+   await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]);
+   copied=true;
+  }
+ }catch{}
+ try{
+  downloadDataUrl(dataUrl);
+  toast(copied?'이미지를 복사하고 저장을 시도했어요.':'이미지 저장을 시도했어요. 인앱에서는 이미지를 길게 눌러 저장해 주세요.');
+ }catch{
+  if(copied){
+   toast('이미지를 복사했어요. 안 붙으면 이미지를 길게 눌러 저장해 주세요.');
+  }else{
+   $('shareHelp').textContent='자동 저장이 제한된 환경입니다. 위 이미지를 1~2초 길게 눌러 저장해 주세요.';
+   toast('이미지를 길게 눌러 저장해 주세요.');
+  }
+ }
+};
+$('closeShareBtn').onclick=()=>{
+ cachedDataUrl=null;cachedBlob=null;$('sharePreview').removeAttribute('src');
+ if(shareDialog.close)shareDialog.close();
+ else shareDialog.removeAttribute('open');
+};
 
 $("makeOwnCard").onclick=e=>{
  e.preventDefault();
