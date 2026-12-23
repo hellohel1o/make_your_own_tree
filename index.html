@@ -90,117 +90,21 @@ input.spectrum::-moz-range-thumb{width:17px;height:17px;border:3px solid #fff;bo
 <script id="cardSeed" type="application/json">null</script>
 <script id="giftImage" type="application/octet-stream">./assets/gifts.png</script>
 <script>
-(() => {
-  const byId = (id) => document.getElementById(id);
-  const notify = (msg) => (typeof toast === 'function' ? toast(msg) : alert(msg));
-
-  function createSpreadCanvas() {
-    const w = 800, h = 1000, gap = 40, pad = 40;
-    const out = document.createElement('canvas');
-    out.width = w * 2 + gap + pad * 2;
-    out.height = h + pad * 2;
-    const ctx = out.getContext('2d');
-
-    ctx.fillStyle = '#f4efe4';
-    ctx.fillRect(0, 0, out.width, out.height);
-
-    const front = byId('card');
-    if (front) ctx.drawImage(front, pad, pad, w, h);
-
-    const rx = pad + w + gap, ry = pad;
-    ctx.fillStyle = '#f4e7c9';
-    ctx.fillRect(rx, ry, w, h);
-
-    const frame = byId('reverseFrame');
-    if (frame) ctx.drawImage(frame, rx, ry, w, h);
-
-    const recipient = byId('recipient')?.value ?? '';
-    const message = byId('message')?.value ?? '';
-    const sender = byId('sender')?.value ?? '';
-
-    const innerPad = 66, textX = rx + innerPad, maxW = w - innerPad * 2;
-    let y = ry + innerPad + 24;
-
-    ctx.fillStyle = '#493923';
-    ctx.textBaseline = 'top';
-    ctx.font = '26px "Segoe Print", "Brush Script MT", "Malgun Gothic", Georgia, serif';
-
-    if (recipient) ctx.fillText(recipient, textX, y, maxW);
-    y += 58;
-
-    const lineHeight = 43, bottomLimit = ry + h - innerPad - 60;
-    ctx.strokeStyle = 'rgba(173, 150, 116, 0.35)';
-    ctx.lineWidth = 1;
-    for (let ly = y + lineHeight - 6; ly < bottomLimit; ly += lineHeight) {
-      ctx.beginPath();
-      ctx.moveTo(textX, ly);
-      ctx.lineTo(textX + maxW, ly);
-      ctx.stroke();
-    }
-
-    for (const para of message.split('\n')) {
-      let line = '';
-      for (const ch of para) {
-        const test = line + ch;
-        if (ctx.measureText(test).width > maxW && line) {
-          if (y + lineHeight > bottomLimit) break;
-          ctx.fillText(line, textX, y);
-          line = ch;
-          y += lineHeight;
-        } else {
-          line = test;
-        }
-      }
-      if (y + lineHeight <= bottomLimit) {
-        ctx.fillText(line, textX, y);
-        y += lineHeight;
-      }
-    }
-
-    if (sender) {
-      ctx.textAlign = 'right';
-      ctx.fillText(sender, textX + maxW, ry + h - innerPad - 36, maxW);
-      ctx.textAlign = 'left';
-    }
-    return out;
+function canvasToPngDataUrl(canvas) {
+    return canvas.toDataURL('image/png');
   }
 
-  function toPngBlob(canvas) {
-    return new Promise((resolve, reject) => {
-      canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error('PNG_FAIL'))), 'image/png');
-    });
+  function dataUrlToBlob(dataUrl) {
+    const [meta, b64] = dataUrl.split(',');
+    const mime = /:(.*?);/.exec(meta)?.[1] || 'image/png';
+    const bin = atob(b64);
+    const arr = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+    return new Blob([arr], { type: mime });
   }
 
-  
-const isKakaoInApp = /KAKAOTALK/i.test(navigator.userAgent);
-
-async function sharePngFile(blob, filename = 'christmas-card.png') {
-  const file = new File([blob], filename, { type: 'image/png' });
-  if (navigator.canShare && navigator.canShare({ files: [file] }) && navigator.share) {
-    await navigator.share({ files: [file], title: '크리스마스 트리 카드' });
-    return true;
-  }
-  return false;
-}
-
-function openExternalBrowser() {
-  const target = location.href;
-  if (/android/i.test(navigator.userAgent)) {
-    location.href = `intent://${target.replace(/^https?:\/\//, '')}#Intent;scheme=https;package=com.android.chrome;end`;
-    return;
-  }
-  notify('우측 상단 ··· 메뉴에서 [다른 브라우저로 열기]를 눌러 저장해 주세요.');
-}
-
-  async function copyImageToClipboard(blobPromise) {
-    if (!navigator.clipboard?.write || typeof ClipboardItem === 'undefined') {
-      throw new Error('CLIPBOARD_UNSUPPORTED');
-    }
-    await navigator.clipboard.write([new ClipboardItem({ 'image/png': blobPromise })]);
-  }
-
+  let cachedDataUrl = null;
   let cachedBlob = null;
-  let cachedPreviewUrl = null;
 
   async function prepareCard() {
     if (typeof selected === 'number' && selected !== -1 && typeof render === 'function') {
@@ -209,71 +113,30 @@ function openExternalBrowser() {
       const delBtn = byId('deleteSelected');
       if (delBtn) delBtn.disabled = true;
     }
-    const blob = await toPngBlob(createSpreadCanvas());
-    cachedBlob = blob;
-    if (cachedPreviewUrl) URL.revokeObjectURL(cachedPreviewUrl);
-    cachedPreviewUrl = URL.createObjectURL(blob);
+    const spread = createSpreadCanvas();
+    cachedDataUrl = canvasToPngDataUrl(spread);
+    cachedBlob = dataUrlToBlob(cachedDataUrl);
+
     const preview = byId('sharePreview');
-    if (preview) preview.src = cachedPreviewUrl;
-    return blob;
+    if (preview) preview.src = cachedDataUrl;
+    return cachedBlob;
   }
-
-  const shareBtn = byId('share');
-  const dialog = byId('shareDialog');
-  if (!shareBtn) return;
-
-  const freshBtn = shareBtn.cloneNode(true);
-  shareBtn.replaceWith(freshBtn);
-
-  freshBtn.addEventListener('click', async () => {
-    try {
-      await prepareCard();
-      if (dialog?.showModal) dialog.showModal();
-      else dialog?.setAttribute('open', '');
-    } catch {
-      notify('카드 이미지 생성에 실패했습니다.');
-    }
-  });
 
   byId('copyImageBtn')?.addEventListener('click', async () => {
     try {
       const blob = cachedBlob || (await prepareCard());
+      const file = new File([blob], 'christmas-card.png', { type: 'image/png' });
+      if (navigator.canShare?.({ files: [file] }) && navigator.share) {
+        await navigator.share({ files: [file], title: '크리스마스 트리 카드' });
+        return;
+      }
       await copyImageToClipboard(blob);
-      notify('이미지 복사 완료! 원하는 곳에 붙여넣기 하세요.');
-    } catch {
-      notify('직접 복사가 제한된 환경입니다. 위 이미지를 길게 눌러 복사하세요.');
+      notify('복사를 시도했습니다. 대화창에 안 붙으면 이미지를 길게 눌러 저장해 주세요.');
+    } catch (err) {
+      if (err?.name === 'AbortError') return;
+      notify('복사가 제한됩니다. 이미지를 길게 눌러 저장해 주세요.');
     }
   });
-
-  byId('downloadCardBtn')?.addEventListener('click', async () => {
-  try {
-    const blob = cachedBlob || (await prepareCard());
-    const shared = await sharePngFile(blob);
-    if (shared) {
-      notify('공유/저장 메뉴를 열었습니다.');
-      return;
-    }
-    if (!isKakaoInApp) {
-      downloadPng(blob);
-      notify('PNG 파일로 저장했습니다.');
-      return;
-    }
-    const help = byId('shareHelp');
-    if (help) {
-      help.textContent = '카카오톡 내에서는 자동 저장이 제한될 수 있습니다. 위 이미지를 1~2초 길게 눌러 저장하거나 외부 브라우저로 열어 주세요.';
-    }
-    notify('이미지를 길게 눌러 저장해 주세요.');
-  } catch (err) {
-    if (err?.name === 'AbortError') return;
-    notify('저장에 실패했습니다. 이미지를 길게 눌러 저장해 주세요.');
-  }
-});
-
-  byId('closeShareBtn')?.addEventListener('click', () => {
-    if (dialog?.close) dialog.close();
-    else dialog?.removeAttribute('open');
-  });
-})();
 
 const $=id=>document.getElementById(id);
 const initialHTML='<!doctype html>\n'+document.documentElement.outerHTML;
