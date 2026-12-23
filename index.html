@@ -171,16 +171,26 @@ input.spectrum::-moz-range-thumb{width:17px;height:17px;border:3px solid #fff;bo
     });
   }
 
-  function downloadPng(blob, filename = 'christmas-card.png') {
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = filename;
-    document.body.append(a);
-    a.click();
-    a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 30000);
+  
+const isKakaoInApp = /KAKAOTALK/i.test(navigator.userAgent);
+
+async function sharePngFile(blob, filename = 'christmas-card.png') {
+  const file = new File([blob], filename, { type: 'image/png' });
+  if (navigator.canShare && navigator.canShare({ files: [file] }) && navigator.share) {
+    await navigator.share({ files: [file], title: '크리스마스 트리 카드' });
+    return true;
   }
+  return false;
+}
+
+function openExternalBrowser() {
+  const target = location.href;
+  if (/android/i.test(navigator.userAgent)) {
+    location.href = `intent://${target.replace(/^https?:\/\//, '')}#Intent;scheme=https;package=com.android.chrome;end`;
+    return;
+  }
+  notify('우측 상단 ··· 메뉴에서 [다른 브라우저로 열기]를 눌러 저장해 주세요.');
+}
 
   async function copyImageToClipboard(blobPromise) {
     if (!navigator.clipboard?.write || typeof ClipboardItem === 'undefined') {
@@ -236,14 +246,28 @@ input.spectrum::-moz-range-thumb{width:17px;height:17px;border:3px solid #fff;bo
   });
 
   byId('downloadCardBtn')?.addEventListener('click', async () => {
-    try {
-      const blob = cachedBlob || (await prepareCard());
+  try {
+    const blob = cachedBlob || (await prepareCard());
+    const shared = await sharePngFile(blob);
+    if (shared) {
+      notify('공유/저장 메뉴를 열었습니다.');
+      return;
+    }
+    if (!isKakaoInApp) {
       downloadPng(blob);
       notify('PNG 파일로 저장했습니다.');
-    } catch {
-      notify('저장에 실패했습니다.');
+      return;
     }
-  });
+    const help = byId('shareHelp');
+    if (help) {
+      help.textContent = '카카오톡 내에서는 자동 저장이 제한될 수 있습니다. 위 이미지를 1~2초 길게 눌러 저장하거나 외부 브라우저로 열어 주세요.';
+    }
+    notify('이미지를 길게 눌러 저장해 주세요.');
+  } catch (err) {
+    if (err?.name === 'AbortError') return;
+    notify('저장에 실패했습니다. 이미지를 길게 눌러 저장해 주세요.');
+  }
+});
 
   byId('closeShareBtn')?.addEventListener('click', () => {
     if (dialog?.close) dialog.close();
